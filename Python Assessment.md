@@ -17,23 +17,48 @@ Output : true
 
 Note that an included browser is available during the assessment. You don't have the right to use any AI tools or Copy/Paste code. I encountered some bugs while browsing some websites (Stackoverflow,...)
 
-### Thinking behind the exercise 
+### Thinking behind the exercise
+
+The core idea is straightforward: isolate the largest number in the array, then check whether any subset of the remaining numbers adds up to that value (without reusing any element twice).
+
+1. **Identify the target (`BiggestNumber`)**: Find the maximum number in the array. This is the `patate` we want to reach.
+2. **Isolate the remaining numbers (`SmallestNumbers`)**: Copy the array and remove a single occurrence of the largest number so it cannot be added to itself.
+3. **Generate all possible subset sums (`patate`)**: Start with `[[]]` (empty array). For each number `a` in `SmallestNumbers`, we have two choices:
+
+   * Keep all existing subsets b already in patate.
+   * Create new subsets by appending a to each existing subset (`b + [a]`).
+
+   Concrete example with `[4, 6, 10]` and a target of `10`:
+   * Start: `[[]]`
+   * Process `4`: `[ [], [4] ]`
+   * Process `6`: `[ [], [4], [6], [4, 6] ]`
+   * Match: 4 and 6 has a sum of 10, matching `BiggestNumber` and returning `true`.
+
+4. Skip the empty subset (`patate[1:]`): Start checking sums from `patate[1:]` instead of [] so an empty combination (`sum([]) == 0`) never counts as a valid sum when BiggestNumber is 0.
+
+5. Final result: If sum(b) == BiggestNumber for any subset b, return "true"; otherwise, return "false".
 
 ### My Answer
 
 ```python
 def ArrayAdditionI(arr):
-    largest = max(arr)
-    others = arr.copy()
-    others.remove(largest)
+    BiggestNumber = max(arr)
+    SmallestNumbers = arr.copy()
+    SmallestNumbers.remove(BiggestNumber)
 
-    sums = [0]
-    for num in others:
-        sums += [s + num for s in sums]
+    patate = [[]]
+    for a in SmallestNumbers:
+        patate += [b+[a] for b in patate]
 
-    for total in sums[1:]:
-        if total == largest:
+    for b in patate:
+        if sum(b) == BiggestNumber:
             return "true"
 
     return "false"
 ```
+
+Easy! Ain't it? 
+
+![Patrick The Star Genius]([https://site.com/image.png](https://i.redd.it/tu79f1t5cymc1.jpeg))
+
+
