@@ -59,6 +59,6 @@ def ArrayAdditionI(arr):
 
 Easy! Ain't it? 
 
-![Patrick The Star Genius]([https://site.com/image.png](https://i.redd.it/tu79f1t5cymc1.jpeg))
+![Patrick The Star Genius](https://i.pinimg.com/736x/81/aa/67/81aa67e90b00f227751ebc5121b8604f.jpg)
 
 
