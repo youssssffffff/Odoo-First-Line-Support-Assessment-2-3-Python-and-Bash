@@ -3,8 +3,8 @@
 This repository shares the technical assignment I received for the **1st Line IT Support** role at **Odoo** (Belgium, December 2026), hoping it helps future candidates prepare. ฅ^>⩊<^ ฅ
 
 The assessment included three exercises across three topics:
-- **Python**
-- **Bash**
+- **Python** - [Array Addition 1](Python%20Assessment.md)
+- **Bash** - [Bash Directory List](Bash%20Assessment.md)
 - **SQL** *(I did not have enough SQL knowledge at the time, so I skipped this exercise and there is no write-up for it.)*
 
 Each completed exercise has its own separate file in this repository.
